@@ -1,40 +1,8 @@
-<!-- Self-contained privacy page for BAR FLIP. Dizzywalk fleet pattern, mirroring the-last-mirror/privacy.html.
-
-     CONSENT-LTV VERSION (2026-09-25). This text describes the consent-ltv build: no game-owned privacy card,
-     Google's UMP form only in the EEA/UK/CH (after the first show), opt-out controls in Settings elsewhere,
-     and AppLovin's consent flow OFF. It becomes true when that build reaches production; publish it with that
-     release (rails/publish_privacy_on_go.sh, owner's go) and re-date it on the day it goes live.
-
-     READ THIS BEFORE EDITING, AND READ THIS PARAGRAPH FIRST, because the obvious reading of it is wrong.
-     The version of this page dated 2026-08-15 is STILL TRUE OF THE BUILD PLAYERS HAVE. Measured 2026-09-15
-     by pulling versionCode 200 — the only build on the production track — back out of Google Play and
-     reading it: it is a Capacitor web wrapper whose dex defines 5,146 classes, 125 of them Capacitor (the
-     positive control for that read) and ZERO under AppLovin, Play Billing, Tenjin, Firebase, Sentry or the
-     Unity player; its manifest asks for INTERNET and nothing else — no billing permission, no AD_ID; and
-     no PostHog project key was ever inlined into its bundle, so its transport constructor returns null and
-     the game transmits nothing. Every headline claim in the 2026-08-15 page holds against that artifact.
-
-     What is true is that those claims go false THE MOMENT versionCode 304 REACHES PRODUCTION. The Unity
-     native lane began on 2026-09-12, a month after 200 shipped, and it brought telemetry, Play Billing and
-     AppLovin MAX with it. So the deadline on this page is not "now", it is "the same release as 304" —
-     publish it early and it describes capabilities the live build does not have, which is its own defect
-     and the one the ledger's ClaimsMoreThanTheBuildDoes direction exists to catch.
-
-     The 2026-08-15 page was not careless. It was read off a named commit and it was right. It would have
-     gone false without anyone touching it, because the build moves and prose does not.
-
-     So a more careful reading is not the cure, because a more careful reading produces exactly that document
-     again. The cure is in the barflip repo: `unity/Assets/Barflip/Editor/Build/PrivacyPolicyLedger.cs` holds
-     every factual sentence below beside a predicate read out of the shipping Android artifact, and
-     `unity/Assets/Tests/EditMode/PrivacyPolicyClaimTests.cs` fails when the two disagree — in EITHER
-     direction, so this page cannot go live describing capabilities the build does not yet have, and cannot
-     survive a build that gains one.
-
-     The canonical copy of this file is `store/play/privacy-policy.html` in the barflip repo. Edit it there,
-     run the EditMode suite, and copy the result here. Editing this copy alone puts the two out of step and
-     the claim ledger is auditing the other one. -->
+<!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<title>BAR FLIP — Privacy Policy</title>
+<title>Wraithwheel 3D and BAR FLIP — Privacy Policy</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 :root{color-scheme:light dark}
@@ -67,18 +35,18 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid #ddd;color:#888;fon
 </style>
 <main class="wrap">
 <header>
-<h1>BAR FLIP — Privacy Policy</h1>
+<h1>Wraithwheel 3D and BAR FLIP — Privacy Policy</h1>
 <p class="sub">Published by Dizzywalk</p>
-<p class="meta">Effective date: 2026-09-25 &middot; Last updated: 2026-12-13</p>
+<p class="meta">Effective date: 2026-09-25 &middot; Last updated: 2026-12-14</p>
 </header>
-<p>This policy explains how Dizzywalk handles information for BAR FLIP, Android package
+<p>This policy explains how Dizzywalk handles information for Wraithwheel 3D (version 2.0.0) and earlier BAR FLIP releases of Android package
 <code>com.dizzywalk.barflip</code>. Capabilities depend on your installed version. The older
 keyboard-based Android release, version code 200, does not contain the Unity billing, advertising
 or attribution integrations described below. Those sections apply to the newer Unity game.</p>
 <div class="callout"><strong>At a glance</strong><ul>
-<li>Your words are judged on your device. Ordinary gameplay progress and settings are stored locally.</li>
-<li>BAR FLIP is free and supported by ads. Our advertising partners and our measurement partner, Tenjin, use your device's advertising ID and related data to show, personalise and measure ads.</li>
-<li>In the EEA, the UK and Switzerland, Google's consent form asks for your choice after your first show, and until you answer the game does not request personalised ads or connect Tenjin. You can change your answer in Settings &rarr; Privacy choices.</li>
+<li>Your device stores your progress and settings. Google Play Games can also keep a saved game when you are signed in. Wraithwheel uses your local sound and music settings when playing its opening music.</li>
+<li>The game is free and supported by ads. Our advertising partners and our measurement partner, Tenjin, use your device's advertising ID and related data to show, personalise and measure ads.</li>
+<li>In the EEA, the UK and Switzerland, until you answer Google's consent form the game does not request personalised ads or connect Tenjin. See <strong>Settings &rarr; Privacy</strong> in Wraithwheel or <strong>Privacy choices</strong> in earlier versions.</li>
 <li>Everywhere else there is no privacy prompt. You can turn off sale and sharing of your information for advertising, and turn off gameplay analytics, in Settings.</li>
 <li>While gameplay analytics is on, the Android game records play sessions (still pictures of the game screen every few seconds, with your taps) with Fleet Replay, our own session replay service, so we can see where the game is confusing, slow or broken.</li>
 <li>Google Play and Unity In-App Purchasing handle purchases. Our commerce service keeps purchase records,
@@ -91,17 +59,17 @@ held by us or by payment, analytics and advertising providers.</li>
 <h2>What we collect and who receives it</h2>
 <ul>
 <li><strong>Device identifiers:</strong> your device's resettable advertising ID, read by the advertising SDKs and by Tenjin; the app set ID and similar SDK installation identifiers, read by the advertising SDKs; a random identifier the game creates for this installation and attaches to gameplay analytics and session recordings (it persists until you reinstall or clear the app's data); and a random installation identifier that Sentry creates for crash counts.</li>
-<li><strong>Gameplay and ad activity:</strong> screens, shows, progression, scores, durations, and purchase and ad outcomes (analytics); still pictures of the game screen every few seconds with your taps (session recordings, Fleet Replay); ad requests, impressions, clicks and rewards (advertising SDKs); and a small set of named milestones, purchases and ad revenue (Tenjin).</li>
+<li><strong>Gameplay and ad activity:</strong> screen visits, raids or earlier shows, progression, scores, durations, and purchase and ad outcomes (analytics); still pictures of the game screen every few seconds with your taps (session recordings, Fleet Replay); ad requests, impressions, clicks and rewards (advertising SDKs); and a small set of named milestones, purchases and ad revenue (Tenjin).</li>
 <li><strong>Purchase information:</strong> product, price, currency, order and purchase-token details, used by Google Play, Unity, our commerce service and, for measurement, Tenjin.</li>
 <li><strong>Device and diagnostic information:</strong> device model, operating-system and app version, language, time zone, connection type, performance and crash information.</li>
 <li><strong>Network address and approximate location:</strong> every service the game connects to receives your IP address. Advertising partners, Tenjin, Unity and PostHog may use it to estimate your country or region. The game does not request GPS or precise location.</li>
 </ul>
 <p>Recipients: AppLovin (MAX mediation) and the ad networks it mediates, which are Google AdMob, Meta Audience Network, BIGO Ads, Vungle (Liftoff), Pangle, Unity Ads and ironSource and, in versions that include them, InMobi, Mintegral, Moloco and DT Exchange (Fyber), as well as Chartboost and Amazon Publisher Services (Amazon APS) (their SDKs start with AppLovin's and can receive this data even when they serve no ad); Tenjin (install attribution and ad measurement); Meta (Facebook SDK app events: app installs and app opens and, from version 1.1.81, a purchase event valued at the ad revenue your play earned us and win-progress milestone events, only on installs where we have switched it on, see "Meta (Facebook SDK app events)" below); PostHog (gameplay analytics and game-tuning settings, processed on our behalf); Google Analytics for Firebase (app analytics and purchase/ad revenue measurement); Sentry (crash reporting, processed on our behalf); Render (the hosting provider of our session replay service, Fleet Replay, processing on our behalf); Google Play and Unity (purchases); and Google's User Messaging Platform (the consent tool).</p>
-<p>We do not collect your name, email address, phone number, contacts, photos, files, messages or precise location through the game. Gameplay analytics events contain a word you play or type only when you dispute it (the refused word is sent so we can review the word list); a session recording is a series of pictures of the game screen, so it can show words you play.</p>
+<p>We do not collect your name, email address, phone number, contacts, photos, files, messages or precise location through the game. In earlier word games, gameplay analytics events contain a word you play or type only when you dispute it (the refused word is sent so we can review the word list); a session recording is a series of pictures of the game screen, so it can show words you play.</p>
 
 <h2>Your choices</h2>
 <h3>EEA, UK and Switzerland</h3>
-<p>If you are in a region where Google's consent tool determines that consent is required (currently the European Economic Area, the United Kingdom and Switzerland), the game shows Google's consent form the first time you leave your first show. On later launches after your first show, it shows the form right after start-up, until you answer.</p>
+<p>When required, Google's consent form can appear on first open before the notification prompt or when you reach the Midway outside a raid. If the form is still due, the game can ask again on a later visit. Earlier BAR FLIP releases may show it when you leave your first show or on a later launch.</p>
 <p>Until you answer, the game does not start the advertising SDK or connect Tenjin, and it keeps gameplay events in memory on your device only.</p>
 <p>After you answer, your choices are recorded in the industry-standard IAB Transparency and Consent Framework format. The advertising SDKs and Tenjin read them directly:</p>
 <ul>
@@ -110,7 +78,7 @@ held by us or by payment, analytics and advertising providers.</li>
 <li>Gameplay analytics runs only if you consent to storing or accessing information on your device and to measuring content performance, and the analytics switch in Settings is on. Otherwise the events held in memory are discarded.</li>
 <li>Session recordings (Fleet Replay) follow the same gameplay analytics answer.</li>
 </ul>
-<p>You can change or withdraw your consent at any time in <strong>Settings &rarr; Privacy choices</strong>, which reopens Google's form. Withdrawing consent affects future processing, not processing that already took place with your consent.</p>
+<p>You can change or withdraw your consent in Settings &rarr; Privacy, which reopens Google's form. This option appears when Google requires it. Withdrawing consent affects future processing, not processing that already took place with your consent.</p>
 <p>When Google's consent tool asks for your choice again (for example after your earlier answer expires), the game shows the form again at the next opportunity, and your earlier choices stay in effect until you answer.</p>
 
 <h3>Everywhere else</h3>
@@ -133,10 +101,9 @@ held by us or by payment, analytics and advertising providers.</li>
 <p>The Android game also uses Google Analytics for Firebase to measure game-screen visits, progression, ad impressions and revenue, and purchases reported automatically by its SDK.</p>
 <p>Firebase Analytics starts only when gameplay analytics is allowed by the same privacy decision described above. Its SDK can collect app-instance and device identifiers, app and device information, app interactions, purchase history and approximate location derived from the network address. We pass Google's analytics-storage, advertising-storage, advertising-user-data and ad-personalisation consent choices from that decision. Advertising uses require the corresponding advertising permissions; the gameplay analytics choice alone does not grant them.</p>
 <p>Turning gameplay analytics off also disables Firebase Analytics collection and stops our custom Firebase event delivery. This does not delete events already delivered to a provider. See <a href="https://firebase.google.com/support/privacy">Firebase's privacy information</a> and <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
-<p>Events describe screen visits, shows,
-progression, tactics, scores, durations, and purchase or ad outcomes. They include build,
+<p>Events describe screen visits, raids, loadouts, progression, tactics, earlier shows, scores, durations, and purchase or ad outcomes. They include build,
 platform and session information, and the random identifier the game creates for this installation.</p>
-<p>They do not include your recovery code or payment-card details, and they include a word you play or type only when you dispute it.</p>
+<p>Wraithwheel has no word-entry feature. For earlier word games, the following applies to gameplay events. They do not include your recovery code or payment-card details, and they include a word you play or type only when you dispute it.</p>
 <p>Until the game knows which privacy rules apply to you, and in the EEA, UK and Switzerland until you answer Google's form, it keeps gameplay events in memory on your device. They are sent only if gameplay analytics is then on, and are discarded otherwise.</p>
 <p>We do not use PostHog autocapture or PostHog session recording, and the game sets no tracking cookies. Session recordings are made with Fleet Replay, described below.</p>
 <p>While gameplay analytics is on, the game also asks PostHog at launch for game-tuning settings (for example event timing and offer rules). That request carries the same installation identifier.</p>
@@ -158,14 +125,17 @@ project is set not to store IP addresses. See <a href="https://sentry.io/privacy
 <h3 id="session-recordings">Session recordings (Fleet Replay)</h3>
 <p>While gameplay analytics is on, the Android game records play sessions with Fleet Replay, our own session replay service, so we can see where the game is confusing, slow or broken.</p>
 <p>A recording contains still pictures of the game screen taken every few seconds, the places you tap, the names of the game screens you visit, gameplay events such as starting or finishing a show, an offer or ad being shown or a purchase completing, your device model, operating system and app version, and the random identifier the game creates for this installation. It contains no sound.</p>
-<p>The pictures show what is on the game screen, including the words you play.</p>
+<p>The pictures show what is on the game screen, including any words you play in earlier versions.</p>
 <p>Screens that show your recovery code or purchase references are blacked out in recordings, every text-entry field is blacked out, and this masking happens on your device before a picture is saved or sent.</p>
 <p>No pictures are taken while a full-screen ad is on screen, while the keyboard is open, or while the game is in the background or behind another window such as the Google Play purchase sheet.</p>
 <p>Recording follows the same privacy decision as gameplay analytics: in the EEA, the UK and Switzerland the game records only after you consent, and everywhere turning gameplay analytics off stops recording and deletes the recordings still waiting on your device.</p>
 <p>Recordings are sent over an encrypted connection to <code>fleet-replay.onrender.com</code>, our service hosted by Render in the United States, which receives your network address to make the connection. They are deleted 7 days after they are received. To ask for your recordings to be deleted sooner, contact us at the address below.</p>
 
-<h2>Your words and sharing</h2>
-<p>In the Unity game you swipe or tap a letter wheel. A bundled pronunciation dictionary and deterministic
+<h2>Google Play Games</h2>
+<p>On supported devices the game tries to sign in silently to Google Play Games. When signed in, it can read your player ID, retrieve and update your saved game and report achievements. Google holds saved games under your account. You can manage or delete them in Play Games. See <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+
+<h2>Words and sharing in older BAR FLIP versions</h2>
+<p>Wraithwheel does not create or share duel codes. These features apply to earlier word games. In those releases you swipe or tap a letter wheel. A bundled pronunciation dictionary and deterministic
 phonetic rules judge words on your device. No AI service judges them, and that judging path does not
 send your words to a server.</p>
 <p>If you choose to copy or share a duel code, it can contain the bars you played so another player
@@ -173,10 +143,9 @@ can replay the run. It is not encrypted. You choose where to send it; recipients
 Our analytics may report that sharing happened, but do not contain the code or its words.</p>
 
 <h2>Purchases and recovery accounts</h2>
-<p>The Unity game offers fixed-content one-time and consumable purchases, including bundles, passes,
-gem packs and permanent removal of forced ads. Headliner Club is an optional monthly subscription
-that renews automatically until canceled through Google Play. Its price, billing period and benefits
-are shown before purchase. Google Play supplies the price and processes payment. We do not receive
+<p>The game offers bundles, passes, gem packs and removal of forced ads. Where available, gear vaults give random rewards. The game shows the odds before you open one.</p>
+<p>Wraithwheel offers optional subscriptions. Ringmaster Club renews monthly and Fairground VIP Weekly renews weekly until canceled through Google Play. Earlier BAR FLIP versions used the following name for the monthly plan. Headliner Club is an optional monthly subscription
+that renews automatically until canceled through Google Play. Prices, billing periods and benefits are shown before purchase. Google Play supplies the price and processes payment. We do not receive
 payment-card details.</p>
 <p>Our commerce service receives purchase tokens, product identifiers and your recovery-code credential
 over HTTPS to verify and restore purchases. It asks Google Play about purchase status and retains
@@ -189,28 +158,27 @@ and day so restoring or reinstalling does not duplicate the grant.</p>
 <p>The game creates a random recovery code for its purchase account. Google Play receives
 one-way account/profile identifiers used to associate transactions with that account. The recovery code
 is an account credential: keep it private, save it securely, and do not include it in email or public
-screenshots. Settings provides purchase restoration and recovery-code controls. Account recovery
+screenshots. Wraithwheel provides purchase restoration in Settings. Earlier versions also provide recovery-code controls. Account recovery
 requires internet and does not restore every locally saved gameplay state. To restore consumed passes
 and your purchase account on the same Android device after clearing app data or reinstalling, the game
 encrypts your recovery code on your device using keys derived from Android's app-scoped device
 identifier (ANDROID_ID) and stores only the encrypted blob and a one-way lookup digest on our commerce
 service; neither the raw device identifier nor your plaintext recovery code is sent to our server, and
 deleting your purchase account deletes those escrow records.</p>
-<p>Purchased aids and gem exchanges need online checks. Purchased equipment restores online after
-each launch. Ordinary earned progress remains local. Refunds and cancellations can change remaining
+<p>Spending purchased gems requires online checks. Eligible paid items can be recovered online. A local save and a Play Games save are separate from your purchase account. Refunds and cancellations can change remaining
 paid balances or purchased benefits according to the product rules.</p>
 
 <h2>Unity In-App Purchasing</h2>
 <p>Native updates starting with version code 316 use Unity IAP 5.4 or later. Unity can process installation/device/session identifiers,
 purchase information, diagnostics and network-derived approximate location, depending on the native
 service path and applicable consent. Unity's consent intents follow the privacy decision described under "Your choices".</p>
-<p>BAR FLIP does not ask for an email login or operate a Unity webshop. See Unity's
+<p>The game does not ask for an email login or operate a Unity webshop. See Unity's
 <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Game Player and App User Privacy Policy</a>
 and <a href="https://unity.com/legal/privacy-policy">Privacy Policy</a> for its handling and rights channels.</p>
 
 <h2>Advertising</h2>
 <p>The Unity game uses AppLovin MAX for optional rewarded video offered for a stated game benefit.
-It may show a banner ad at the top or bottom of the screen. A full-screen ad may appear while the game opens, when you come back to it after a break, and between shows, never during one. Installed mediation adapters may include
+It may show a banner ad at the top or bottom of the screen. Wraithwheel limits banners to Midway menus. Wraithwheel may show a full-screen ad when you return after a break. From your second session onward, it may also show one at launch or after a raid. It never shows one during a raid. For older BAR FLIP releases, the corresponding placements are as follows. A full-screen ad may appear while the game opens, when you come back to it after a break, and between shows, never during one. Installed mediation adapters may include
 Google AdMob, Meta Audience Network, BIGO Ads, Vungle (Liftoff), Pangle, Unity Ads, ironSource, InMobi, Mintegral, Moloco and DT Exchange (Fyber), as well as Chartboost and Amazon Publisher Services (Amazon APS); the serving network depends on availability
 and provider configuration.</p>
 <p>Unity Ads can check whether specific app stores are available on the device and discover its referral provider. These Android visibility declarations name those stores; they do not grant visibility of every installed application.</p>
@@ -246,29 +214,26 @@ data. The gameplay analytics choice is not consent to every advertising use.</p>
 
 <h3 id="meta-app-events">Meta (Facebook SDK app events)</h3>
 <p>The Android game includes Meta's Facebook SDK for app events only (app installs and app opens, with session timing, and from version 1.1.81 a purchase event valued at the ad revenue your play earned us and win-progress milestone events), and it is switched off unless we switch it on remotely for a share of installs.</p>
-<p>While it is switched off, the game does not start it and nothing is sent through it. On an install where it is switched on, it tells Meta that the app was installed and opened, and how long sessions last, with app and device information, your network address and, while ads may be personalised, your advertising ID, so Meta can measure the ads we buy there. From version 1.1.81 it also reports, as Meta "Purchase" events, the ad revenue your play has earned us (an amount in US dollars; never the price of anything you buy), and an event, with no amount in it, when you reach a set number of shows won together with a set amount of revenue in your first days (qual_d1, qual_d3, qual_d5 and qual_d7). It never reports your own store purchases, the words you play or any other gameplay event.</p>
+<p>While it is switched off, the game does not start it and nothing is sent through it. On an install where it is switched on, it tells Meta that the app was installed and opened, and how long sessions last, with app and device information, your network address and, while ads may be personalised, your advertising ID, so Meta can measure the ads we buy there. From version 1.1.81 it also reports, as Meta "Purchase" events, the ad revenue your play has earned us (an amount in US dollars; never the price of anything you buy), and an event, with no amount in it, when you reach a set number of wins together with a set amount of revenue in your first days (qual_d1, qual_d3, qual_d5 and qual_d7). It never reports your own store purchases, the words you play or any other gameplay event.</p>
 <p>In the EEA, the UK and Switzerland it starts only after you consent to storing or accessing information on your device and to ad measurement. Everywhere else, if you turn on Do Not Sell or Share, the game sends it no advertising ID and asks Meta to apply Limited Data Use. Withdrawing consent stops all of its reporting. See <a href="https://www.facebook.com/privacy/policy/">Meta's privacy policy</a>.</p>
 <p>On installs where it is switched off, Tenjin may tell Meta when the app is opened, as part of the attribution described above.</p>
 
 <h2>Reminders and permissions</h2>
-<p>Reminders are scheduled on your device. The game turns them on after your first show win and, on
-Android 13 and later, asks for Android's notification permission at that moment; nothing is shown
-unless Android allows it. Local reminders do not require a push token. If you enable notifications and
+<p>Reminders are scheduled on your device. On Android 13 and later the game can ask for notification permission when you first open it, after the consent step if required. Some versions can ask later, such as after a first win. Android must allow notifications before they can appear. Local reminders do not require a push token. If you enable notifications and
 allow analytics, Firebase Cloud Messaging also registers this installation with its provider token to
 deliver cloud reminders. Tokens remain with the Firebase SDK and are not sent in gameplay analytics.
-We count notification opens and registration outcomes without recording message contents. You can disable them
-in the game or Android settings. Network access supports the configured services described here.
-The game does not request precise GPS location, contacts, photos or microphone access to judge a rhyme.</p>
+We count notification opens and registration outcomes without recording message contents. You can disable notifications in Android settings. Network access supports the configured services described here.
+The game does not request precise GPS location, contacts, photos or microphone access.</p>
 
 <h2>Why we use information (legal bases in the EEA, UK and Switzerland)</h2>
 <ul>
 <li><strong>Consent</strong> (given in Google's form): personalised advertising, install attribution and ad measurement, and gameplay analytics, including session recordings.</li>
-<li><strong>Performance of our contract with you</strong>: processing purchases, verifying them, restoring them and recovering accounts.</li>
+<li><strong>Performance of our contract with you</strong> covers purchase processing, verification, restoration, account recovery and Play Games saved games.</li>
 <li><strong>Legitimate interests</strong>: crash reporting to keep the game working, serving non-personalised ads to fund a free game, and fraud prevention and transaction security.</li>
 <li><strong>Legal obligations</strong>: keeping transaction records we are required to keep.</li>
 </ul>
 <p>Our service providers and partners are mostly based in the United States, so your information may be processed there. Where the law requires it, transfers rely on safeguards such as the European Commission's standard contractual clauses or the EU-U.S. Data Privacy Framework, as each provider states in its own policy.</p>
-<p>You have the right to access, correct, delete, restrict or object to processing of your personal data, and to data portability. You can withdraw consent at any time in Settings &rarr; Privacy choices. You may also complain to your local data protection authority.</p>
+<p>You have the right to access, correct, delete, restrict or object to processing of your personal data, and to data portability. You can withdraw consent in Settings under Privacy (Privacy choices in earlier releases). You may also complain to your local data protection authority.</p>
 
 <h2 id="us-privacy-rights">United States privacy rights, including California</h2>
 <p>Over the past 12 months, in the Unity game, we have disclosed the following categories of personal information to advertising partners (AppLovin and its mediated networks, and Meta on installs where its SDK is switched on) and to Tenjin, in ways that may count as "selling" or "sharing" personal information for cross-context behavioral advertising, or as "targeted advertising", under US state laws: identifiers (advertising ID, installation identifiers, IP address); internet or other electronic network activity (gameplay events and ad interactions); commercial information (purchase events and ad revenue); and approximate geolocation derived from IP address. Our partners may draw inferences from this information to choose ads.</p>
@@ -293,7 +258,7 @@ The game does not request precise GPS location, contacts, photos or microphone a
 platform backup. Our commerce service retains purchase and spending history to restore paid value,
 prevent duplicate grants, reconcile refunds and protect transactions. Clearing local data does not
 request deletion of those server records.</p>
-<p>Gameplay analytics events are kept while they are needed to understand and improve the game, and are deleted according to our PostHog project's data-retention setting. Crash reports are kept according to our Sentry project's retention setting. Session recordings are deleted 7 days after they are received.</p>
+<p>Gameplay analytics events are kept while they are needed to understand and improve the game, and are deleted according to our PostHog project's data-retention setting. Crash reports are kept according to our Sentry project's retention setting. Session recordings are deleted 7 days after they are received. Play Games saved games stay in your Google account until you delete them there.</p>
 <p>Advertising partners and Tenjin apply their own retention policies. Transmitted
 data uses HTTPS; keep your recovery code private.</p>
 <p>Contact us about access, correction or deletion requests. Do not email payment-card details or your
@@ -303,7 +268,7 @@ controlled independently by Google Play, Unity or advertising providers, their p
 own rights channels. Turning off a setting or withdrawing consent affects future collection and does not undo a report already delivered.</p>
 
 <h2>Audience and development</h2>
-<p>BAR FLIP is intended for teens and older and is not directed to children under 13. Contact us if you
+<p>The game is intended for teens and older and is not directed to children under 13. Contact us if you
 believe a child has provided personal information through the game. Some art and audio were made with
 AI-assisted development tools. No generative model runs in the game or judges players' words.</p>
 
@@ -311,7 +276,7 @@ AI-assisted development tools. No generative model runs in the game or judges pl
 <p>In the game, open <strong>Settings &rarr; Privacy &amp; delete account</strong> to reach these instructions.
 To request deletion, email <a href="mailto:kristine@dizzywalk.com?subject=BAR%20FLIP%20account%20deletion%20request">kristine@dizzywalk.com</a>
 with the subject <strong>BAR FLIP account deletion request</strong>. Tell us whether you want your
-purchase account, your analytics data (including session recordings), or both deleted.</p>
+purchase account, your analytics data (including session recordings), or both deleted. If you use Wraithwheel, include the ID shown at the bottom of Settings.</p>
 <p>If available, a Google Play order number
 can help identify a purchase. <strong>Do not email your recovery code, password or payment-card details.</strong>
 We will explain the appropriate ownership-verification process before acting. Opening this page does
@@ -328,8 +293,8 @@ To ask advertising partners or Tenjin to delete data linked to your advertising 
 <p>Contact Dizzywalk at <a href="mailto:kristine@dizzywalk.com">kristine@dizzywalk.com</a> about this
 policy or your data. If you email us, we receive the contact details and information you include.
 We update this page when data handling changes and revise the date above.</p>
-<footer><p>BAR FLIP &middot; Dizzywalk &middot; Effective 2026-09-25.
-This policy applies to BAR FLIP, not to third-party sites or services it links to.</p></footer>
+<footer><p>Wraithwheel 3D and BAR FLIP &middot; Dizzywalk &middot; Effective 2026-09-25.
+Third-party sites and services linked here have their own policies.</p></footer>
 </main>
 </body>
 </html>
